@@ -1,8 +1,8 @@
 [package]
 name = "expose-ai"
-version = "1.0.9"
-description = "Exposé AI — academic desktop application for Algerian students"
-authors = ["Exposé AI"]
+version = "1.1.0"
+description = "Exposأ© AI â€” academic desktop application for Algerian students"
+authors = ["Exposأ© AI"]
 edition = "2021"
 rust-version = "1.77.2"
 
@@ -18,7 +18,10 @@ tauri = { version = "2", features = [] }
 tauri-plugin-sql = { version = "2", features = ["sqlite"] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
-tauri-plugin-updater = "2"
-tauri-plugin-process = "2"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater = "2"
+tauri-plugin-process = "2"
