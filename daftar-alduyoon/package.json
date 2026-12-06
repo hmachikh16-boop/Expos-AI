@@ -1,0 +1,64 @@
+{
+  "name": "daftar-alduyoon",
+  "version": "1.1.0",
+  "description": "دفتر الديون — تطبيق احترافي لإدارة الديون والمدفوعات",
+  "author": "Daftar Al-Duyoon",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "serve-updates": "node tools/serve-updates.js"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
+  "devDependencies": {
+    "electron": "^38.2.2",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.daftar.alduyoon",
+    "productName": "Daftar Al-Duyoon",
+    "artifactName": "DaftarAlDuyoon-Setup-${version}.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Daftar Al-Duyoon"
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "http://localhost:8080/updates/"
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron@38.8.6": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
